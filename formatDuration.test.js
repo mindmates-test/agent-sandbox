@@ -1,0 +1,11 @@
+const assert = require('node:assert');
+const { formatDuration } = require('./formatDuration');
+assert.strictEqual(formatDuration(0), '0s');
+assert.strictEqual(formatDuration(3723), '1h 2m 3s');
+assert.strictEqual(formatDuration(3600), '1h');
+assert.strictEqual(formatDuration(60), '1m');
+assert.strictEqual(formatDuration(3601), '1h 1s');
+assert.strictEqual(formatDuration(45), '45s');
+assert.throws(() => formatDuration(-1));
+assert.throws(() => formatDuration(1.5));
+console.log('ok');
